@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kissy Market Fresh & General Store | Shop & Mobile Money</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --orange: #ff6600;
+      --afrimoney: #d90429;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .cart-pill {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+      background: var(--card);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .product-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 2px solid var(--border);
+    }
+
+    .wallet-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .wallet-tab {
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .wallet-tab.active-orange {
+      border-color: var(--orange);
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .wallet-tab.active-afri {
+      border-color: var(--afrimoney);
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .payment-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .number-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      margin: 0.5rem 0;
+    }
+
+    .copy-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .steps {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .steps li {
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group {
+      margin-top: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .summary-output {
+      display: none;
+      margin-top: 0.85rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      white-space: pre-line;
+    }
+
+    .safety-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Kissy Market Fresh & General Store</h1>
+        <p>Freetown • Open Mon–Sat, 8:00 AM – 7:00 PM</p>
+      </div>
+      <a href="#checkout-section" class="cart-pill" id="cart-badge">Cart: 0 (NLe 0)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Product Catalog -->
+    <section>
+      <h2 class="section-title">1. Browse Products (18 Items)</h2>
+      <input
+        type="search"
+        id="search-input"
+        class="search-box"
+        placeholder="Search rice, palm oil, milk, soap, sugar..."
+      />
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-category="All">All Items</button>
+        <button class="filter-btn" data-category="Grains & Staples">Grains & Staples</button>
+        <button class="filter-btn" data-category="Cooking Essentials">Cooking Essentials</button>
+        <button class="filter-btn" data-category="Beverages & Snacks">Beverages & Snacks</button>
+        <button class="filter-btn" data-category="Household">Household</button>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- Right Column: Cart & Mobile Money Payment Instructions -->
+    <aside id="checkout-section">
+      <div class="panel">
+        <h2 class="section-title">2. Your Order Cart</h2>
+        <div id="cart-items">
+          <p style="color: var(--muted); font-size: 0.88rem;">No items added yet. Tap "+ Add" on any item.</p>
+        </div>
+        <div class="total-row">
+          <span>Total to Pay:</span>
+          <span id="cart-total">NLe 0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">3. Mobile Money Payment Instructions</h2>
+        <p style="font-size: 0.84rem; color: var(--muted);">
+          Select your preferred mobile wallet below and transfer the exact total shown above.
+        </p>
+
+        <div class="wallet-tabs">
+          <button type="button" class="wallet-tab active-orange" id="tab-orange" onclick="selectWallet('orange')">
+            Orange Money
+          </button>
+          <button type="button" class="wallet-tab" id="tab-afri" onclick="selectWallet('afri')">
+            Afrimoney
+          </button>
+        </div>
+
+        <div class="payment-box" id="payment-instructions"></div>
+
+        <p class="safety-note">
+          <strong>Security Check:</strong> Always confirm the registered account name on your phone screen before entering your PIN. Never share your PIN with anyone.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">4. Confirm Order Details</h2>
+        <form id="order-form">
+          <div class="form-group">
+            <label for="customer-name">Customer Name</label>
+            <input type="text" id="customer-name" placeholder="e.g., Aminata Kamara" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">Phone / WhatsApp Number (for order updates)</label>
+            <input type="tel" id="customer-phone" placeholder="e.g., 076 000 000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fulfillment">Pickup or Delivery</label>
+            <select id="fulfillment">
+              <option value="Shop Pickup (Free)">Shop Pickup (Free)</option>
+              <option value="Local Delivery (Pay rider on arrival)">Local Delivery (Pay rider on arrival)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tx-ref">Mobile Money Transaction ID / Reference (Optional)</label>
+            <input type="text" id="tx-ref" placeholder="Paste SMS confirmation ID after paying" />
+          </div>
+
+          <div class="consent-row">
+            <input type="checkbox" id="privacy-consent" required />
+            <label for="privacy-consent" style="font-weight: 400; margin: 0;">
+              I consent to share my name and phone number solely so the shop owner can confirm my mobile money payment and fulfill this order.
+            </label>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%; margin-top: 0.9rem; padding: 0.65rem;">
+            Generate Order Confirmation Summary
+          </button>
+        </form>
+
+        <div class="summary-output" id="summary-output"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // 1. Expanded Product Catalog (18 Items across 4 Categories)
+    const products = [
+      // Grains & Staples
+      { id: 1, name: "Parboiled Rice (25kg)", category: "Grains & Staples", price: 620, desc: "Clean 25kg bag, ready for pickup or delivery.", icon: "🌾" },
+      { id: 2, name: "Local Country Rice (10kg)", category: "Grains & Staples", price: 290, desc: "Unpolished Sierra Leonean farm rice, 10kg pack.", icon: "🍚" },
+      { id: 3, name: "Gari (5kg Pack)", category: "Grains & Staples", price: 95, desc: "Crispy roasted cassava gari, tightly bagged.", icon: "🥣" },
+      { id: 4, name: "Brown Beans (5kg)", category: "Grains & Staples", price: 150, desc: "Sorted dry beans for stew and porridge.", icon: "🫘" },
+      { id: 5, name: "Spaghetti Pasta (Pack of 5)", category: "Grains & Staples", price: 85, desc: "Quick-cooking durum wheat pasta bundle.", icon: "🍝" },
+
+      // Cooking Essentials
+      { id: 6, name: "Red Palm Oil (5L)", category: "Cooking Essentials", price: 185, desc: "Fresh local palm oil in sealed 5-litre gallon.", icon: "🫗" },
+      { id: 7, name: "Vegetable Cooking Oil (5L)", category: "Cooking Essentials", price: 210, desc: "Refined vegetable oil for everyday cooking.", icon: "🧴" },
+      { id: 8, name: "Onions (10kg Bag)", category: "Cooking Essentials", price: 160, desc: "Fresh red cooking onions, 10kg sack.", icon: "🧅" },
+      { id: 9, name: "Tomato Paste (Tin Pack x6)", category: "Cooking Essentials", price: 90, desc: "Rich double-concentrate tomato paste tins.", icon: "🥫" },
+      { id: 10, name: "Seasoning Cubes (Box)", category: "Cooking Essentials", price: 55, desc: "Full box of 60 savory cooking cubes.", icon: "🧂" },
+      { id: 11, name: "Groundnut Paste (2kg Jar)", category: "Cooking Essentials", price: 110, desc: "Smooth roasted peanut butter for soup & bread.", icon: "🥜" },
+
+      // Beverages & Snacks
+      { id: 12, name: "Evaporated Milk (6 Tins)", category: "Beverages & Snacks", price: 120, desc: "Creamy unsweetened milk tins for tea & oats.", icon: "🥛" },
+      { id: 13, name: "White Granulated Sugar (2kg)", category: "Beverages & Snacks", price: 65, desc: "Fine white sugar in moisture-sealed bag.", icon: "🍬" },
+      { id: 14, name: "Cocoa & Tea Tin (400g)", category: "Beverages & Snacks", price: 95, desc: "Chocolate malt drink powder for breakfast.", icon: "☕" },
+      { id: 15, name: "Pure Sachet Water (Bundle)", category: "Beverages & Snacks", price: 25, desc: "20-sachet pack of purified drinking water.", icon: "💧" },
+
+      // Household
+      { id: 16, name: "Laundry Soap Carton", category: "Household", price: 140, desc: "Multi-bar household washing soap pack.", icon: "🧼" },
+      { id: 17, name: "Washing Powder (2kg Bag)", category: "Household", price: 75, desc: "Scented detergent powder for hand & machine wash.", icon: "🧺" },
+      { id: 18, name: "Tissue Paper Roll (Pack of 6)", category: "Household", price: 50, desc: "Soft 2-ply bathroom tissue value pack.", icon: "🧻" }
+    ];
+
+    // 2. Business Mobile Money Accounts (Replace with the business owner's verified details)
+    const walletData = {
+      orange: {
+        name: "Orange Money",
+        number: "076677669",
+        accountName: "Kissy Market Fresh Enterprise",
+        steps: [
+          "Dial <strong>#144#</strong> or open the <strong>Orange Max it</strong> app.",
+          "Choose <strong>Money Transfer</strong> and enter <strong>076677669</strong>.",
+          "Enter the exact total amount in <strong>NLe</strong>.",
+          "Verify the registered name shows <strong>Kissy Market Fresh Enterprise</strong>, then enter your PIN.",
+          "Copy the Transaction ID from your SMS and paste it in Step 4 below."
+        ]
+      },
+      afri: {
+        name: "Afrimoney",
+        number: "077911646",
+        accountName: "Kissy Market Fresh Enterprise",
+        steps: [
+          "Dial <strong>*161#</strong> on your Africell line.",
+          "Select <strong>Send Money / Transfer</strong> and enter <strong>077911646</strong>.",
+          "Enter the exact total amount in <strong>NLe</strong>.",
+          "Verify the recipient name displays <strong>Kissy Market Fresh Enterprise</strong>, then confirm with your PIN.",
+          "Copy the Transaction ID from your SMS and paste it in Step 4 below."
+        ]
+      }
+    };
+
+    let cart = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let selectedWallet = "orange";
+
+    // Render Products (supports category + search filtering)
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const filtered = products.filter(p => {
+        const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.desc.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No matching items found. Try another keyword or category.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <div>
+            <div class="product-badge">${product.category}</div>
+            <div class="product-icon">${product.icon}</div>
+            <h3>${product.name}</h3>
+            <p class="product-desc">${product.desc}</p>
+          </div>
+          <div class="product-footer">
+            <span class="price">NLe ${product.price.toLocaleString()}</span>
+            <button class="btn" onclick="addToCart(${product.id})">+ Add</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Category Filter Listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    // Live Search Listener
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    // Cart Functions
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+      const badgeEl = document.getElementById("cart-badge");
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badgeEl.textContent = `Cart: ${totalCount} (NLe ${totalAmount.toLocaleString()})`;
+      totalEl.textContent = `NLe ${totalAmount.toLocaleString()}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem;">No items added yet. Tap "+ Add" on any item.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br />
+            <span style="color: var(--muted); font-size: 0.8rem;">NLe ${item.price} × ${item.qty}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Wallet Instruction Switcher
+    function selectWallet(walletKey) {
+      selectedWallet = walletKey;
+      const orangeTab = document.getElementById("tab-orange");
+      const afriTab = document.getElementById("tab-afri");
+
+      orangeTab.className = "wallet-tab" + (walletKey === "orange" ? " active-orange" : "");
+      afriTab.className = "wallet-tab" + (walletKey === "afri" ? " active-afri" : "");
+
+      const data = walletData[walletKey];
+      const box = document.getElementById("payment-instructions");
+
+      box.innerHTML = `
+        <div><strong>Registered Name:</strong> ${data.accountName}</div>
+        <div class="number-row">
+          <span><strong>${data.name} No:</strong> ${data.number}</span>
+          <button type="button" class="copy-btn" onclick="copyNumber('${data.number}', this)">Copy</button>
+        </div>
+        <ol class="steps">
+          ${data.steps.map(step => `<li>${step}</li>`).join("")}
+        </ol>
+      `;
+    }
+
+    function copyNumber(num, btn) {
+      navigator.clipboard.writeText(num).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      });
+    }
+
+    // Order Confirmation Summary
+    document.getElementById("order-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Please add at least one product to your cart first.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const fulfillment = document.getElementById("fulfillment").value;
+      const txRef = document.getElementById("tx-ref").value.trim() || "Pending payment confirmation";
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const walletName = walletData[selectedWallet].name;
+
+      const itemLines = cart.map(i => `- ${i.name} (x${i.qty}): NLe ${(i.price * i.qty).toLocaleString()}`).join("\n");
+
+      const summaryText =
+`ORDER CONFIRMATION SUMMARY
+--------------------------
+Customer: ${name}
+Phone: ${phone}
+Method: ${fulfillment}
+Payment Wallet: ${walletName}
+Transaction ID: ${txRef}
+
+Items Ordered:
+${itemLines}
+
+Total Amount: NLe ${totalAmount.toLocaleString()}
+--------------------------
+Send this summary to the shop owner to confirm your payment and arrange pickup/delivery.`;
+
+      const output = document.getElementById("summary-output");
+      output.style.display = "block";
+      output.textContent = summaryText;
+    });
+
+    // Initialize Page
+    renderProducts();
+    selectWallet("orange");
+  </script>
+</body>
+</html>
